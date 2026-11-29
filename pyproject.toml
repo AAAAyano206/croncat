@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "croncat"
+version = "0.1.0"
+description = "本地定时任务管家：cron 表达式、launchd 托管、日志、失败重试"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "ayano" }]
+keywords = ["cron", "launchd", "scheduler", "macos", "cli"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+croncat = "croncat.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/AAAAyano206/croncat"
+Repository = "https://github.com/AAAAyano206/croncat"
+
+[tool.hatch.build.targets.wheel]
+packages = ["croncat"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
